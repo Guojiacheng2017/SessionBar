@@ -8,11 +8,11 @@
 
 ## 最新动态
 
+- **2026-12-03 · 后台降频：** 失焦 TUI 和隐藏 WebUI 的系统请求仅读取缓存，不再延长前台采样；其他前台界面仍可独立恢复实时更新。
 - **2026-11-15 · v1.1.0 后续源码修复（非新 Release）：** 修正 Web 统计、仅影响展示的 Provider 常用筛选、重置卡未知/零值与 Gantt 时间；同步已完成的 TUI 导航、Provider 六列表格及下方全宽图表详情，并改进窄终端布局和会话名称。保留兑换结果校验、慢响应读取限时及配额去重修复。
 - **2026-10-30 · v1.1.0 运行时：** 统一 Provider 网络策略，显式安全重启、归属验证与资源回收；文件变化防抖后定向刷新。
 - **2026-10-30 · Harness：** Kimi Code、ZCode、Cursor 原生上报；WorkBuddy 数据库/WAL 发现、DeepSeek Harness 快照与 Codex 身份修复。
 - **2026-10-30 · Agent 详情：** 按需查看 Codex、Claude、DeepSeek 子 Agent，分页对话及原生执行/Flow 证据。
-- **2026-10-30 · 界面与 Provider：** TUI Agents/Providers 检查器、安全内置命令框、稳定 Web 更新，明确缓存账单和用量数据。
 
 > [!NOTE]
 > 此处保留最近五条重要变动，完整记录及安装包见 [Releases](https://github.com/Guojiacheng2017/SessionBar/releases)。

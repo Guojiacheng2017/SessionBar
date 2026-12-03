@@ -243,8 +243,8 @@ async function fetchSessions(): Promise<{ sessions: any[], error?: string }> {
   return requestSessions();
 }
 
-async function fetchSystem(): Promise<SystemEfficiencySnapshot | undefined> {
-  const resp = await relayFetch(`${apiBase()}/system/live`);
+async function fetchSystem(observed = true): Promise<SystemEfficiencySnapshot | undefined> {
+  const resp = await relayFetch(`${apiBase()}/system/live${observed ? "" : "?observed=0"}`);
   if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
   const data = await resp.json();
   if (!isSystemEfficiencySnapshot(data.system)) throw new Error("invalid system response");

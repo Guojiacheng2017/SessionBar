@@ -280,7 +280,8 @@ test("setup hook commands pass canonical hook event labels", () => {
 
 test("monitor fetches structurally valid system state from the independent endpoint", () => {
   const fetchSystemBody = functionBody("fetchSystem");
-  assert.match(fetchSystemBody, /relayFetch\(`\$\{apiBase\(\)\}\/system\/live`\)/);
+  assert.match(cliSource, /async function fetchSystem\(observed = true\)/);
+  assert.match(fetchSystemBody, /relayFetch\(`\$\{apiBase\(\)\}\/system\/live\$\{observed \? "" : "\?observed=0"\}`\)/);
   assert.match(fetchSystemBody, /data\.system/);
   assert.match(fetchSystemBody, /isSystemEfficiencySnapshot/);
   assert.match(fetchSystemBody, /throw new Error\("invalid system response"\)/);

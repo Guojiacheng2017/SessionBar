@@ -8,6 +8,9 @@
 
 ## What's New
 
+- **2026-12-03 · Background sampling:** Unfocused TUI and hidden WebUI system
+  reads use cached data without prolonging foreground sampling; active viewers
+  still restore real-time updates independently.
 - **2026-11-15 · Source fixes after v1.1.0 (not a new release):** Correct Web
   statistics, display-only frequent-use Provider filters, reset-card unknown/zero
   states and Gantt timing; publish the completed TUI navigation, six-column
@@ -19,8 +22,6 @@
   WorkBuddy database/WAL discovery, DeepSeek Harness snapshots and Codex identity fixes.
 - **2026-10-30 · Agent details:** On-demand Codex, Claude and DeepSeek sub-agent
   inspection, paged conversation records and native execution/Flow evidence.
-- **2026-10-30 · UI and Providers:** Terminal Agents/Providers inspectors, a safe
-  built-in command box, stable Web updates and clearer cached billing/usage data.
 
 > [!NOTE]
 > This section keeps the five most recent significant updates. For the full

@@ -90,7 +90,7 @@ export type FetchSessions = () => Promise<SessionFetchResult>;
 
 export interface OpenTuiMonitorOptions {
   fetchSessions: FetchSessions;
-  fetchSystem: () => Promise<SystemEfficiencySnapshot | undefined>;
+  fetchSystem: (observed?: boolean) => Promise<SystemEfficiencySnapshot | undefined>;
   fetchProviders?: () => Promise<PlanRow[]>;
   openWebDashboard: () => Promise<void>;
   renderMs: number;
@@ -2336,7 +2336,7 @@ export function mountOpenTuiMonitor(renderer: CliRenderer, opts: OpenTuiMonitorO
     };
     const refreshMonitor = createIndependentMonitorRefresh(
       opts.fetchSessions,
-      opts.fetchSystem,
+      () => opts.fetchSystem(terminalFocused && state.view === "sessions"),
       fetched => update(current => applySessionFetch(current, fetched)),
       fetched => update(current => ({
         ...current,

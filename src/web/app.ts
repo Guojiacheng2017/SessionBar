@@ -150,7 +150,7 @@ const systemMonitor = createWebSystemMonitor({
   detailBody,
   isVisible: () => !selectedId && !focusedProject,
   request: async signal => {
-    const response = await fetch("/system/live", {
+    const response = await fetch(document.hidden ? "/system/live?observed=0" : "/system/live", {
       headers: { Accept: "application/json" },
       signal,
     });

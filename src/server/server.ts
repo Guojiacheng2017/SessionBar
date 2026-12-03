@@ -1329,10 +1329,12 @@ app.use("/agents", createAgentRouter(new AgentService({
   ]),
 }), codexAvatars));
 
-app.get("/system/live", (_req, res) => {
-  lastSystemClientAt = Date.now();
-  if (nextSystemSampleAt === 0 || nextSystemSampleAt - lastSystemClientAt > SYSTEM_SAMPLE_MS) {
-    scheduleSystemSample(SYSTEM_SAMPLE_MS);
+app.get("/system/live", (req, res) => {
+  if (req.query.observed !== "0") {
+    lastSystemClientAt = Date.now();
+    if (nextSystemSampleAt === 0 || nextSystemSampleAt - lastSystemClientAt > SYSTEM_SAMPLE_MS) {
+      scheduleSystemSample(SYSTEM_SAMPLE_MS);
+    }
   }
   res.json({ system: systemSampler.latest() ?? null });
 });
